@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% load shop_extras %}
+{% block title %}ثبت سفارش | {{ SITE_NAME }}{% endblock %}
+{% block content %}
+<section class="page-hero page-hero-sm"><div class="container"><h1>ثبت سفارش</h1></div></section>
+<section class="section">
+  <div class="container cart-layout">
+    <form method="post" class="form-card" novalidate>
+      {% csrf_token %}
+      <h2>اطلاعات تحویل</h2>
+      {% for field in form %}
+      <div class="field {% if field.errors %}has-error{% endif %}">
+        <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+        {{ field }}
+        {% for e in field.errors %}<span class="err">{{ e }}</span>{% endfor %}
+      </div>
+      {% endfor %}
+      <button class="btn btn-primary btn-lg" type="submit">ثبت نهایی سفارش</button>
+    </form>
+    <aside class="summary">
+      <h2>سفارش شما</h2>
+      {% for item in cart %}
+      <div class="sum-row"><span>{{ item.product.name }} × {{ item.quantity|fa_num }}</span><span>{{ item.total|toman }}</span></div>
+      {% endfor %}
+      <div class="sum-row sum-total"><span>جمع کل</span><strong>{{ cart.total|toman }} تومان</strong></div>
+      <p class="muted small">پس از ثبت، کارشناسان ما برای تأیید سفارش و هماهنگی پرداخت تماس می‌گیرند.</p>
+    </aside>
+  </div>
+</section>
+{% endblock %}

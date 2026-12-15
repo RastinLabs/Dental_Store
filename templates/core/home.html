@@ -1,0 +1,102 @@
+{% extends "base.html" %}
+{% load static shop_extras %}
+
+{% block content %}
+<section class="hero">
+  <div class="container hero-inner">
+    <h1>تجهیزات دندان‌پزشکی.<br>دقیق، مطمئن، آماده‌ی کار.</h1>
+    <p class="hero-sub">از یونیت و توربین تا اتوکلاو و تصویربرداری دیجیتال؛ همه‌ی نیازهای مطب شما با ضمانت اصالت و پشتیبانی فنی.</p>
+    <div class="hero-cta">
+      <a class="btn btn-primary btn-lg" href="{% url 'shop:product_list' %}">مشاهده محصولات</a>
+      <a class="btn btn-ghost btn-lg" href="{% url 'core:contact' %}">مشاوره‌ی رایگان</a>
+    </div>
+    <div class="hero-visual" aria-hidden="true">
+      <div class="hero-orb"></div>
+      <svg viewBox="0 0 32 32" class="hero-tooth"><use href="#tooth"/></svg>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <h2>دسته‌بندی تجهیزات</h2>
+      <a class="link-more" href="{% url 'shop:product_list' %}">همه‌ی محصولات</a>
+    </div>
+    <div class="cat-grid">
+      {% for cat in categories %}
+      <a class="cat-tile" href="{{ cat.get_absolute_url }}">
+        <span class="cat-name">{{ cat.name }}</span>
+        <span class="cat-count">{{ cat.product_count|fa_num }} محصول</span>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section section-soft">
+  <div class="container">
+    <div class="section-head">
+      <h2>محصولات ویژه</h2>
+      <a class="link-more" href="{% url 'shop:product_list' %}">مشاهده‌ی همه</a>
+    </div>
+    <div class="p-grid">
+      {% for p in featured %}{% include "partials/product_card.html" %}{% empty %}
+      <p class="muted">هنوز محصولی ثبت نشده است.</p>{% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="values">
+  <div class="container values-grid">
+    <div><h3>ضمانت اصالت</h3><p>همه‌ی کالاها اصل و دارای گارانتی معتبر شرکتی هستند.</p></div>
+    <div><h3>ارسال سریع</h3><p>تحویل ۱ تا ۲ روزه در تهران و ارسال امن به سراسر کشور.</p></div>
+    <div><h3>نصب و آموزش</h3><p>راه‌اندازی دستگاه‌های بزرگ و آموزش کار با آن، در محل مطب.</p></div>
+    <div><h3>پشتیبانی فنی</h3><p>تکنسین و قطعات یدکی، حتی سال‌ها پس از خرید.</p></div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head"><h2>تازه‌ترین‌ها</h2></div>
+    <div class="p-grid p-grid-4">
+      {% for p in newest %}{% include "partials/product_card.html" %}{% endfor %}
+    </div>
+  </div>
+</section>
+
+{% if brands %}
+<section class="brands">
+  <div class="container">
+    <h2 class="brands-title">برندهای معتبر</h2>
+    <div class="brand-row">
+      {% for b in brands %}
+      <a href="{% url 'shop:product_list' %}?brand={{ b.slug }}" class="brand-chip">{{ b.name }}</a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+{% if posts %}
+<section class="section section-soft">
+  <div class="container">
+    <div class="section-head">
+      <h2>مجله‌ی دانایی</h2>
+      <a class="link-more" href="{% url 'blog:post_list' %}">همه‌ی مقاله‌ها</a>
+    </div>
+    <div class="post-grid">
+      {% for post in posts %}{% include "partials/post_card.html" %}{% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<section class="cta-band">
+  <div class="container">
+    <h2>مطب جدید راه می‌اندازید؟</h2>
+    <p>کارشناسان ما فهرست تجهیزات مناسب بودجه و نیاز شما را آماده می‌کنند.</p>
+    <a class="btn btn-light btn-lg" href="{% url 'core:contact' %}">درخواست مشاوره</a>
+  </div>
+</section>
+{% endblock %}

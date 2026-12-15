@@ -1,0 +1,10 @@
+<article class="post-card">
+  <a href="{{ post.get_absolute_url }}" class="post-media" aria-label="{{ post.title }}">
+    {% if post.cover %}<img src="{{ post.cover.url }}" alt="{{ post.title }}" loading="lazy">{% else %}{% include "partials/placeholder.html" %}{% endif %}
+  </a>
+  <div class="post-body">
+    {% if post.category %}<span class="p-cat">{{ post.category.name }}</span>{% endif %}
+    <h3><a href="{{ post.get_absolute_url }}">{{ post.title }}</a></h3>
+    <p>{{ post.excerpt }}</p>
+  </div>
+</article>

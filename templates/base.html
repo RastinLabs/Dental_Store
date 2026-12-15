@@ -1,0 +1,33 @@
+{% load static shop_extras %}<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{{ SITE_NAME }} | {{ SITE_TAGLINE }}{% endblock %}</title>
+  <meta name="description" content="{% block meta_description %}خرید آنلاین تجهیزات تخصصی دندان‌پزشکی: یونیت، توربین، اتوکلاو، تصویربرداری، ایمپلنت و مواد دندانی با ضمانت اصالت و گارانتی معتبر.{% endblock %}">
+  <meta name="theme-color" content="#0066d6">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css">
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+  {% block extra_head %}{% endblock %}
+</head>
+<body>
+  <a class="skip-link" href="#main">پرش به محتوا</a>
+  {% include "partials/navbar.html" %}
+
+  {% if messages %}
+  <div class="toasts" role="status">
+    {% for message in messages %}
+    <div class="toast toast-{{ message.tags }}">{{ message }}</div>
+    {% endfor %}
+  </div>
+  {% endif %}
+
+  <main id="main">
+    {% block content %}{% endblock %}
+  </main>
+
+  {% include "partials/footer.html" %}
+  <script src="{% static 'js/main.js' %}" defer></script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+{% load shop_extras %}
+<article class="p-card">
+  <a href="{{ p.get_absolute_url }}" class="p-media" aria-label="{{ p.name }}">
+    {% if p.image %}<img src="{{ p.image.url }}" alt="{{ p.name }}" loading="lazy">{% else %}{% include "partials/placeholder.html" %}{% endif %}
+    {% if p.discount_percent %}<span class="badge badge-sale">{{ p.discount_percent|fa_num }}٪ تخفیف</span>{% endif %}
+    {% if not p.in_stock %}<span class="badge badge-out">ناموجود</span>{% endif %}
+  </a>
+  <div class="p-body">
+    <span class="p-cat">{{ p.category.name }}</span>
+    <h3 class="p-title"><a href="{{ p.get_absolute_url }}">{{ p.name }}</a></h3>
+    <div class="p-price">
+      {% if p.old_price %}<s>{{ p.old_price|toman }}</s>{% endif %}
+      <strong>{{ p.price|toman }} <small>تومان</small></strong>
+    </div>
+  </div>
+</article>

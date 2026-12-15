@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% load shop_extras %}
+{% block title %}سفارش ثبت شد | {{ SITE_NAME }}{% endblock %}
+{% block content %}
+<section class="container empty">
+  <h1>سفارش شما ثبت شد.</h1>
+  <p>کد پیگیری: <strong dir="ltr">{{ order.code }}</strong></p>
+  <p>مبلغ سفارش: {{ order.total|toman }} تومان. کارشناسان ما به‌زودی با شما تماس می‌گیرند.</p>
+  <a class="btn btn-primary" href="{% url 'core:home' %}">بازگشت به خانه</a>
+</section>
+{% endblock %}

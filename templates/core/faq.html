@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}سوالات متداول | {{ SITE_NAME }}{% endblock %}
+{% block content %}
+<section class="page-hero">
+  <div class="container narrow">
+    <h1>سوالات متداول</h1>
+    <p>پاسخ رایج‌ترین پرسش‌ها درباره‌ی خرید، ارسال و گارانتی.</p>
+  </div>
+</section>
+<section class="section">
+  <div class="container narrow">
+    {% for f in faqs %}
+    <details class="faq">
+      <summary>{{ f.question }}</summary>
+      <p>{{ f.answer }}</p>
+    </details>
+    {% empty %}<p class="muted">هنوز سوالی ثبت نشده است.</p>{% endfor %}
+    <p class="faq-more">پاسخ خود را پیدا نکردید؟ <a href="{% url 'core:contact' %}">با ما تماس بگیرید</a>.</p>
+  </div>
+</section>
+{% endblock %}

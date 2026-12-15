@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}تماس با ما | {{ SITE_NAME }}{% endblock %}
+{% block content %}
+<section class="page-hero">
+  <div class="container narrow">
+    <h1>تماس با ما</h1>
+    <p>سوال یا درخواست مشاوره دارید؟ پیام بگذارید تا در سریع‌ترین زمان پاسخ دهیم.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container contact-grid">
+    <form method="post" class="form-card" novalidate>
+      {% csrf_token %}
+      {{ form.non_field_errors }}
+      {% for field in form %}
+      <div class="field {% if field.errors %}has-error{% endif %}">
+        <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+        {{ field }}
+        {% for e in field.errors %}<span class="err">{{ e }}</span>{% endfor %}
+      </div>
+      {% endfor %}
+      <button class="btn btn-primary btn-lg" type="submit">ارسال پیام</button>
+    </form>
+
+    <aside class="info-card">
+      <h2>اطلاعات تماس</h2>
+      <dl>
+        <dt>تلفن</dt><dd dir="ltr" class="ltr-right">{{ SITE_PHONE }}</dd>
+        <dt>ایمیل</dt><dd dir="ltr" class="ltr-right">{{ SITE_EMAIL }}</dd>
+        <dt>آدرس</dt><dd>{{ SITE_ADDRESS }}</dd>
+        <dt>ساعت کاری</dt><dd>شنبه تا چهارشنبه، ۹ تا ۱۸<br>پنجشنبه‌ها، ۹ تا ۱۳</dd>
+      </dl>
+    </aside>
+  </div>
+</section>
+{% endblock %}

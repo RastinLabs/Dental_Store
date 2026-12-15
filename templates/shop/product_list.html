@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% load shop_extras %}
+{% block title %}{% if category %}{{ category.name }}{% elif q %}نتایج «{{ q }}»{% else %}محصولات{% endif %} | {{ SITE_NAME }}{% endblock %}
+{% block content %}
+<section class="page-hero page-hero-sm">
+  <div class="container">
+    <nav class="crumbs" aria-label="مسیر">
+      <a href="{% url 'core:home' %}">خانه</a>
+      <a href="{% url 'shop:product_list' %}">محصولات</a>
+      {% if category.parent %}<a href="{{ category.parent.get_absolute_url }}">{{ category.parent.name }}</a>{% endif %}
+    </nav>
+    <h1>{% if category %}{{ category.name }}{% elif q %}نتایج جستجوی «{{ q }}»{% else %}همه‌ی محصولات{% endif %}</h1>
+    {% if category.description %}<p>{{ category.description }}</p>{% endif %}
+    {% if subcategories %}
+    <div class="chips">
+      {% for s in subcategories %}<a class="chip" href="{{ s.get_absolute_url }}">{{ s.name }}</a>{% endfor %}
+    </div>
+    {% endif %}
+  </div>
+</section>
+
+<section class="section">
+  <div class="container shop-layout">
+    <aside class="filters">
+      <form method="get">
+        {% if q %}<input type="hidden" name="q" value="{{ q }}">{% endif %}
+        <input type="hidden" name="sort" value="{{ current_sort }}">
+        <h3>برند</h3>
+        <select name="brand">
+          <option value="">همه‌ی برندها</option>
+          {% for b in brands %}<option value="{{ b.slug }}" {% if b.slug == current_brand %}selected{% endif %}>{{ b.name }}</option>{% endfor %}
+        </select>
+        <h3>محدوده‌ی قیمت (تومان)</h3>
+        <div class="price-range">
+          <input type="number" name="min_price" min="0" placeholder="از" value="{{ request.GET.min_price }}" dir="ltr">
+          <input type="number" name="max_price" min="0" placeholder="تا" value="{{ request.GET.max_price }}" dir="ltr">
+        </div>
+        <label class="check"><input type="checkbox" name="in_stock" value="1" {% if request.GET.in_stock %}checked{% endif %}> فقط کالاهای موجود</label>
+        <label class="check"><input type="checkbox" name="discount" value="1" {% if request.GET.discount %}checked{% endif %}> فقط تخفیف‌دار</label>
+        <button class="btn btn-primary btn-block" type="submit">اعمال فیلتر</button>
+        <a class="clear" href="{{ request.path }}">پاک کردن فیلترها</a>
+      </form>
+    </aside>
+
+    <div class="shop-main">
+      <div class="sortbar">
+        <span class="muted">{{ page.paginator.count|fa_num }} محصول</span>
+        <div class="sorts">
+          {% for key, val in sorts.items %}
+          <a href="?{% query_replace sort=key page='' %}" class="{% if key == current_sort %}active{% endif %}">{{ val.0 }}</a>
+          {% endfor %}
+        </div>
+      </div>
+      <div class="p-grid p-grid-3">
+        {% for p in page %}{% include "partials/product_card.html" %}{% empty %}
+        <div class="empty"><h2>محصولی پیدا نشد.</h2><p>فیلترها را تغییر دهید یا عبارت دیگری جستجو کنید.</p></div>
+        {% endfor %}
+      </div>
+      {% include "partials/pagination.html" %}
+    </div>
+  </div>
+</section>
+{% endblock %}

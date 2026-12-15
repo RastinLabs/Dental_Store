@@ -1,0 +1,56 @@
+{% load static %}
+<header class="nav">
+  <div class="nav-inner container">
+    <a href="{% url 'core:home' %}" class="brand" aria-label="{{ SITE_NAME }}">
+      <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><use href="#tooth"/></svg>
+      <span>{{ SITE_NAME }}</span>
+    </a>
+
+    <nav class="nav-links" id="nav-links" aria-label="منوی اصلی">
+      <a href="{% url 'core:home' %}">خانه</a>
+      <div class="has-mega">
+        <a href="{% url 'shop:product_list' %}" aria-haspopup="true">محصولات</a>
+        <div class="mega">
+          <div class="mega-grid container">
+            {% for cat in nav_categories %}
+            <div class="mega-col">
+              <a class="mega-title" href="{{ cat.get_absolute_url }}">{{ cat.name }}</a>
+              {% for child in cat.children.all %}
+              <a href="{{ child.get_absolute_url }}">{{ child.name }}</a>
+              {% endfor %}
+            </div>
+            {% endfor %}
+          </div>
+        </div>
+      </div>
+      <a href="{% url 'blog:post_list' %}">دانایی</a>
+      <a href="{% url 'core:about' %}">درباره ما</a>
+      <a href="{% url 'core:faq' %}">سوالات متداول</a>
+      <a href="{% url 'core:contact' %}">تماس با ما</a>
+    </nav>
+
+    <div class="nav-actions">
+      <form class="nav-search" action="{% url 'shop:product_list' %}" role="search">
+        <input type="search" name="q" placeholder="جستجوی محصول…" aria-label="جستجو" value="{{ request.GET.q }}">
+      </form>
+      <a class="cart-link" href="{% url 'shop:cart' %}" aria-label="سبد خرید">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8h12l-1 12H7L6 8z"/><path d="M9 8V7a3 3 0 0 1 6 0v1"/></svg>
+        {% if cart_count %}<span class="cart-badge">{{ cart_count }}</span>{% endif %}
+      </a>
+      <button class="menu-toggle" aria-label="باز کردن منو" aria-controls="nav-links" aria-expanded="false">
+        <span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="toothGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4db3ff"/><stop offset="1" stop-color="#0066d6"/>
+    </linearGradient>
+    <symbol id="tooth" viewBox="0 0 32 32">
+      <path d="M9.5 3.5c-3.2 0-5.5 2.4-5.5 6 0 2.6.9 4.4 1.7 6.7.9 2.6.9 5.2 1.6 8 .5 2 1.4 4.3 3 4.3 1.9 0 1.8-3.6 2.7-6.2.5-1.4 1.3-2.3 2.5-2.3s2 .9 2.5 2.3c.9 2.6.8 6.2 2.7 6.2 1.6 0 2.5-2.3 3-4.3.7-2.8.7-5.4 1.6-8C26.1 13.9 27 12.1 27 9.5c0-3.6-2.3-6-5.5-6-2.1 0-3.4 1-5.5 1s-4.4-1-6.5-1z" fill="url(#toothGrad)"/>
+    </symbol>
+  </defs>
+</svg>

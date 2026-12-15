@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}مجله‌ی دانایی | {{ SITE_NAME }}{% endblock %}
+{% block content %}
+<section class="page-hero">
+  <div class="container narrow">
+    <h1>مجله‌ی دانایی</h1>
+    <p>راهنمای خرید، نگهداری و آخرین نکات دنیای تجهیزات دندان‌پزشکی.</p>
+    <div class="chips">
+      <a class="chip {% if not current_cat %}active{% endif %}" href="{% url 'blog:post_list' %}">همه</a>
+      {% for c in categories %}<a class="chip {% if c.slug == current_cat %}active{% endif %}" href="?cat={{ c.slug }}">{{ c.name }}</a>{% endfor %}
+    </div>
+  </div>
+</section>
+<section class="section">
+  <div class="container">
+    <div class="post-grid">
+      {% for post in page %}{% include "partials/post_card.html" %}{% empty %}<p class="muted">مقاله‌ای وجود ندارد.</p>{% endfor %}
+    </div>
+    {% include "partials/pagination.html" %}
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+{% load shop_extras %}
+{% block title %}{{ product.name }} | {{ SITE_NAME }}{% endblock %}
+{% block meta_description %}{{ product.short_description|default:product.name }}{% endblock %}
+{% block content %}
+<section class="section pd">
+  <div class="container">
+    <nav class="crumbs" aria-label="مسیر">
+      <a href="{% url 'core:home' %}">خانه</a>
+      <a href="{% url 'shop:product_list' %}">محصولات</a>
+      {% if product.category.parent %}<a href="{{ product.category.parent.get_absolute_url }}">{{ product.category.parent.name }}</a>{% endif %}
+      <a href="{{ product.category.get_absolute_url }}">{{ product.category.name }}</a>
+    </nav>
+
+    <div class="pd-grid">
+      <div class="pd-gallery">
+        <div class="pd-main" id="pd-main">
+          {% if product.image %}<img src="{{ product.image.url }}" alt="{{ product.name }}">{% else %}{% include "partials/placeholder.html" %}{% endif %}
+        </div>
+        {% if product.images.all %}
+        <div class="pd-thumbs">
+          {% if product.image %}<button type="button" data-src="{{ product.image.url }}"><img src="{{ product.image.url }}" alt=""></button>{% endif %}
+          {% for im in product.images.all %}<button type="button" data-src="{{ im.image.url }}"><img src="{{ im.image.url }}" alt="{{ im.alt }}"></button>{% endfor %}
+        </div>
+        {% endif %}
+      </div>
+
+      <div class="pd-info">
+        {% if product.brand %}<span class="p-cat">{{ product.brand.name }}</span>{% endif %}
+        <h1>{{ product.name }}</h1>
+        <p class="pd-short">{{ product.short_description }}</p>
+
+        <div class="pd-price">
+          {% if product.old_price %}<s>{{ product.old_price|toman }}</s><span class="badge badge-sale">{{ product.discount_percent|fa_num }}٪ تخفیف</span>{% endif %}
+          <strong>{{ product.price|toman }} <small>تومان</small></strong>
+        </div>
+
+        <ul class="pd-meta">
+          <li>کد محصول: <span dir="ltr">{{ product.sku }}</span></li>
+          {% if product.warranty %}<li>{{ product.warranty }}</li>{% endif %}
+          <li>{% if product.in_stock %}<span class="ok">موجود در انبار</span>{% else %}<span class="bad">ناموجود</span>{% endif %}</li>
+        </ul>
+
+        {% if product.in_stock %}
+        <form method="post" action="{% url 'shop:cart_add' product.id %}" class="pd-buy">
+          {% csrf_token %}
+          <input type="hidden" name="next" value="cart">
+          <div class="qty">
+            <button type="button" data-step="-1" aria-label="کم کردن">−</button>
+            <input type="number" name="quantity" value="1" min="1" max="{{ product.stock }}" aria-label="تعداد">
+            <button type="button" data-step="1" aria-label="زیاد کردن">+</button>
+          </div>
+          <button class="btn btn-primary btn-lg" type="submit">افزودن به سبد خرید</button>
+        </form>
+        {% else %}
+        <a class="btn btn-ghost btn-lg" href="{% url 'core:contact' %}">اطلاع از موجودی</a>
+        {% endif %}
+      </div>
+    </div>
+
+    <div class="pd-tabs">
+      <section>
+        <h2>معرفی محصول</h2>
+        <div class="prose">{{ product.description|linebreaks }}</div>
+      </section>
+      {% if product.specs.all %}
+      <section>
+        <h2>مشخصات فنی</h2>
+        <table class="specs">
+          {% for s in product.specs.all %}<tr><th>{{ s.key }}</th><td>{{ s.value }}</td></tr>{% endfor %}
+        </table>
+      </section>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+{% if related %}
+<section class="section section-soft">
+  <div class="container">
+    <div class="section-head"><h2>محصولات مرتبط</h2></div>
+    <div class="p-grid p-grid-4">{% for p in related %}{% include "partials/product_card.html" %}{% endfor %}</div>
+  </div>
+</section>
+{% endif %}
+{% endblock %}

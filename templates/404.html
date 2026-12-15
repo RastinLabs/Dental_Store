@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}صفحه پیدا نشد | {{ SITE_NAME }}{% endblock %}
+{% block content %}
+<section class="container empty">
+  <h1>صفحه‌ای که دنبالش بودید پیدا نشد.</h1>
+  <p>ممکن است آدرس تغییر کرده باشد. از جستجو یا فهرست محصولات ادامه دهید.</p>
+  <a class="btn btn-primary" href="{% url 'shop:product_list' %}">مشاهده محصولات</a>
+</section>
+{% endblock %}

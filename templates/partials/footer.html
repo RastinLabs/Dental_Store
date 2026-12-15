@@ -1,0 +1,36 @@
+<footer class="footer">
+  <div class="container footer-grid">
+    <div class="footer-about">
+      <a href="{% url 'core:home' %}" class="brand">
+        <svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><use href="#tooth"/></svg>
+        <span>{{ SITE_NAME }}</span>
+      </a>
+      <p>{{ SITE_TAGLINE }}. ارائه‌ی تجهیزات اصل، مشاوره‌ی تخصصی و خدمات پس از فروش برای مطب‌ها و کلینیک‌های سراسر کشور.</p>
+    </div>
+    <div>
+      <h3>فروشگاه</h3>
+      {% for cat in nav_categories|slice:":5" %}
+      <a href="{{ cat.get_absolute_url }}">{{ cat.name }}</a>
+      {% endfor %}
+      <a href="{% url 'shop:product_list' %}">همه‌ی محصولات</a>
+    </div>
+    <div>
+      <h3>دسترسی سریع</h3>
+      <a href="{% url 'core:about' %}">درباره ما</a>
+      <a href="{% url 'blog:post_list' %}">مجله‌ی دانایی</a>
+      <a href="{% url 'core:faq' %}">سوالات متداول</a>
+      <a href="{% url 'core:contact' %}">تماس با ما</a>
+      <a href="{% url 'shop:cart' %}">سبد خرید</a>
+    </div>
+    <div>
+      <h3>ارتباط با ما</h3>
+      <p class="muted-light">{{ SITE_ADDRESS }}</p>
+      <a href="tel:{{ SITE_PHONE }}" dir="ltr" class="ltr-right">{{ SITE_PHONE }}</a>
+      <a href="mailto:{{ SITE_EMAIL }}" dir="ltr" class="ltr-right">{{ SITE_EMAIL }}</a>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <span>© {% now "Y" %} {{ SITE_NAME }}. تمامی حقوق محفوظ است.</span>
+    <span>تجهیزات دندان‌پزشکی با ضمانت اصالت</span>
+  </div>
+</footer>
